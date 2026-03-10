@@ -1,0 +1,238 @@
+﻿@model BankingManagementsystem01.Models.Account
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<style>
+    .account-container {
+        max-width: 950px;
+        margin: auto;
+    }
+
+    .account-header {
+        background: linear-gradient(135deg, #1e40af, #2563eb);
+        border-radius: 20px;
+        padding: 35px;
+        color: white;
+    }
+
+    .account-number {
+        opacity: 0.85;
+        font-size: 14px;
+    }
+
+    .balance-amount {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .action-bar {
+        margin-top: 25px;
+        margin-bottom: 30px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-modern {
+        border-radius: 50px;
+        padding: 6px 20px;
+        font-size: 14px;
+    }
+
+    .info-box {
+        background-color: #f8fafc;
+        border-radius: 18px;
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .info-value {
+        font-weight: 500;
+    }
+
+    .transaction-title {
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .transaction-table th {
+        font-size: 14px;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .transaction-table td {
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .bottom-actions {
+        margin-top: 30px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+</style>
+
+<div class="container my-5 account-container">
+
+    <!-- Header Section -->
+    <div class="account-header">
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h4 class="fw-bold mb-1">@Model.AccountName</h4>
+                <div class="account-number">
+                    Account No: @Model.AccountNumber
+                </div>
+            </div>
+
+            <div class="text-end">
+                <small>Available Balance</small>
+                <div class="balance-amount">
+                    ৳ @Model.Balance.ToString("N2")
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Top Action Options -->
+    <div class="action-bar">
+
+        <a asp-action="Deposite"
+           class="btn btn-success btn-modern">
+            Deposit
+        </a>
+
+        <a asp-action="Withdraw"
+           class="btn btn-danger btn-modern">
+            Withdraw
+        </a>
+
+        <a asp-controller="Transaction"
+           asp-action="Index"
+           class="btn btn-outline-primary btn-modern">
+            All Transactions
+        </a>
+
+    </div>
+
+    <!-- Account Info Section -->
+    <div class="info-box">
+
+        <div class="row mb-3">
+            <div class="col-md-4 info-label">Account Name</div>
+            <div class="col-md-8 info-value">@Model.AccountName</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4 info-label">Account Number</div>
+            <div class="col-md-8 info-value">@Model.AccountNumber</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4 info-label">Balance</div>
+            <div class="col-md-8 info-value text-success fw-semibold">
+                ৳ @Model.Balance.ToString("N2")
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 info-label">Status</div>
+            <div class="col-md-8">
+                @await Html.PartialAsync("_AccountStatus", Model.Status)
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Transaction History -->
+    <div>
+
+        <div class="transaction-title">
+            Transaction History
+        </div>
+
+        @if (Model.Transactions != null && Model.Transactions.Any())
+        {
+            <div class="table-responsive">
+                <table class="table transaction-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var transaction in Model.Transactions
+                                            .OrderByDescending(t => t.TransactionDate))
+                        {
+                            <tr>
+                                <td>@transaction.Id</td>
+
+                                <td class="fw-semibold">
+                                    ৳ @transaction.Amount
+                                </td>
+
+                                <td class="text-muted small">
+                                    @transaction.TransactionDate.ToString("dd MMM yyyy hh:mm tt")
+                                </td>
+
+                                <td>
+                                    @await Html.PartialAsync("Partial/_TransactionType", transaction.TransactionType)
+                                </td>
+
+                                <td>
+                                    <a asp-controller="Transaction"
+                                       asp-action="Details"
+                                       asp-route-id="@transaction.Id"
+                                       class="btn btn-outline-primary btn-sm btn-modern">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No transactions found.</p>
+        }
+
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="bottom-actions">
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model?.Id"
+               class="btn btn-warning btn-modern">
+                Edit
+            </a>
+        }
+
+        <a asp-action="Index"
+           class="btn btn-secondary btn-modern">
+            Back
+        </a>
+
+    </div>
+
+</div>

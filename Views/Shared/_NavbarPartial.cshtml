@@ -1,0 +1,108 @@
+﻿@using System.Security.Claims
+@using BankingManagementsystem01.Data
+@using BankingManagementsystem01.Helpers
+@inject AppDbContext _context
+
+@{
+    string userId = null;
+    dynamic account = null;
+
+if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!string.IsNullOrEmpty(userId))
+        {
+            account = await userId.GetUserAccountAsync(_context);
+        }
+    }
+
+
+}
+
+<div class="collapse navbar-collapse" id="navbarContent">
+
+    ```
+    <!-- Left Menu -->
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-door-fill me-1"></i> Home
+            </a>
+        </li>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            if (User.IsInRole("Admin"))
+            {
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Index">
+                        <i class="bi bi-wallet2 me-1"></i> Accounts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Transaction" asp-action="Index">
+                        <i class="bi bi-arrow-left-right me-1"></i> Transactions
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Role" asp-action="List">
+                        <i class="bi bi-people-fill me-1"></i> Role
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="dashbord">
+                        <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                    </a>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Deposite">
+                        <i class="bi bi-wallet2 me-1"></i> Deposite
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Withdraw">
+                        <i class="bi bi-wallet2 me-1"></i> Withdraw
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="dashbord">
+                        <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                    </a>
+                </li>
+
+                @if (User.IsInRole("Customer") && account != null)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Account/View/@account.AccountNumber">
+                            <i class="bi bi-wallet2 me-1"></i> Account Details
+                        </a>
+                    </li>
+                }
+            }
+        }
+
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                <i class="bi bi-shield-check me-1"></i> Privacy
+            </a>
+        </li>
+
+    </ul>
+
+    <!-- Right side: User + Logout -->
+    <div class="d-flex align-items-center m-2">
+        <partial name="_LoginPartial" />
+    </div>
+    ```
+
+</div>

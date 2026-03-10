@@ -1,0 +1,19 @@
+﻿
+@model BankingManagementsystem01.constants.AccountStatus
+
+@{
+    string badgeClass = Model switch
+    {
+        BankingManagementsystem01.constants.AccountStatus.Active => "bg-success",
+        BankingManagementsystem01.constants.AccountStatus.Inactive => "bg-secondary",
+        BankingManagementsystem01.constants.AccountStatus.Pending => "bg-warning text-dark",
+        BankingManagementsystem01.constants.AccountStatus.blocked => "bg-danger",
+        BankingManagementsystem01.constants.AccountStatus.Suspended => "bg-info text-dark",
+        BankingManagementsystem01.constants.AccountStatus.Deleted => "bg-dark",
+        _ => "bg-light text-dark"
+    };
+}
+
+<span class="badge rounded-pill @badgeClass px-3 py-2">
+    @Model.ToString()
+</span>

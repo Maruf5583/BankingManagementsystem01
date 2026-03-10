@@ -1,0 +1,1038 @@
+﻿@using BankingManagementsystem01.constants
+@model BankingManagementsystem01.Models.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg-base: #f0f4ff;
+        --bg-card: #ffffff;
+        --bg-elevated: #f8faff;
+        --bg-hover: #f1f5fe;
+        --border: #e2e8f5;
+        --border-focus: #c7d7f8;
+        --blue: #3b82f6;
+        --blue-light: #eff6ff;
+        --purple: #7c3aed;
+        --purple-light: #f5f3ff;
+        --green: #059669;
+        --green-light: #ecfdf5;
+        --red: #dc2626;
+        --red-light: #fef2f2;
+        --amber: #d97706;
+        --amber-light: #fffbeb;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #94a3b8;
+        --font-main: 'Plus Jakarta Sans', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 20px;
+        --shadow-sm: 0 1px 3px rgba(15,23,42,0.08);
+        --shadow-md: 0 4px 16px rgba(15,23,42,0.08);
+        --shadow-lg: 0 10px 40px rgba(15,23,42,0.1);
+        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .adm-root {
+        background: var(--bg-base);
+        color: var(--text-primary);
+        font-family: var(--font-main);
+        min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    .adm-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2.5rem;
+        height: 64px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 1px 0 rgba(15,23,42,0.06);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .nav-logo {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+    }
+
+    .nav-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+    }
+
+        .nav-title span {
+            color: var(--blue);
+        }
+
+    .nav-subtitle {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .nav-time {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        background: var(--bg-elevated);
+        padding: 0.4rem 0.9rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+    }
+
+    .nav-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--blue-light);
+        border: 1px solid #bfdbfe;
+        padding: 0.4rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--blue);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+        .nav-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 6px var(--green);
+            animation: blink 2s infinite;
+        }
+
+    @@keyframes blink {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+    }
+
+    /* ── BODY ── */
+    .adm-body {
+        padding: 2rem 2.5rem;
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+    }
+
+        .page-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .page-header p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+    .header-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .btn-ghost {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.2rem;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        font-weight: 600;
+        font-family: var(--font-main);
+        cursor: pointer;
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-ghost:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+    .btn-primary {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.3rem;
+        border-radius: var(--radius-sm);
+        border: none;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: var(--font-main);
+        cursor: pointer;
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+    }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(99,102,241,0.5);
+            transform: translateY(-1px);
+            color: white;
+        }
+
+    /* ── STAT CARDS ── */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.6rem;
+        position: relative;
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-focus);
+        }
+
+        /* colored left bar */
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 20px 0 0 20px;
+        }
+
+    .c-blue::before {
+        background: linear-gradient(180deg, #3b82f6, #6366f1);
+    }
+
+    .c-purple::before {
+        background: linear-gradient(180deg, #7c3aed, #a855f7);
+    }
+
+    .c-green::before {
+        background: linear-gradient(180deg, #059669, #10b981);
+    }
+
+    .c-amber::before {
+        background: linear-gradient(180deg, #d97706, #f59e0b);
+    }
+
+    /* subtle bg tint on hover */
+    .c-blue:hover {
+        background: linear-gradient(135deg, #ffffff 60%, #eff6ff);
+    }
+
+    .c-purple:hover {
+        background: linear-gradient(135deg, #ffffff 60%, #f5f3ff);
+    }
+
+    .c-green:hover {
+        background: linear-gradient(135deg, #ffffff 60%, #ecfdf5);
+    }
+
+    .c-amber:hover {
+        background: linear-gradient(135deg, #ffffff 60%, #fffbeb);
+    }
+
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.1rem;
+    }
+
+    .stat-icon-wrap {
+        width: 46px;
+        height: 46px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .c-blue .stat-icon-wrap {
+        background: var(--blue-light);
+        border: 1px solid #bfdbfe;
+    }
+
+    .c-purple .stat-icon-wrap {
+        background: var(--purple-light);
+        border: 1px solid #ddd6fe;
+    }
+
+    .c-green .stat-icon-wrap {
+        background: var(--green-light);
+        border: 1px solid #a7f3d0;
+    }
+
+    .c-amber .stat-icon-wrap {
+        background: var(--amber-light);
+        border: 1px solid #fde68a;
+    }
+
+    .stat-trend {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        letter-spacing: 0.03em;
+    }
+
+    .c-blue .stat-trend {
+        background: var(--blue-light);
+        color: var(--blue);
+        border: 1px solid #bfdbfe;
+    }
+
+    .c-purple .stat-trend {
+        background: var(--purple-light);
+        color: var(--purple);
+        border: 1px solid #ddd6fe;
+    }
+
+    .c-green .stat-trend {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1px solid #a7f3d0;
+    }
+
+    .c-amber .stat-trend {
+        background: var(--amber-light);
+        color: var(--amber);
+        border: 1px solid #fde68a;
+    }
+
+    .stat-value {
+        font-family: var(--font-mono);
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .stat-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 1rem 0;
+    }
+
+    .stat-sub-row {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .sub-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .sub-label {
+        font-size: 0.62rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+    }
+
+    .sub-value {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+        .sub-value.green {
+            color: var(--green);
+        }
+
+        .sub-value.red {
+            color: var(--red);
+        }
+
+    /* ── SECTION SEP ── */
+    .section-sep {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+        .section-sep span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .section-sep::before,
+        .section-sep::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+    /* ── MAIN GRID ── */
+    .main-grid {
+        display: grid;
+        grid-template-columns: 390px 1fr;
+        gap: 1.25rem;
+    }
+
+    /* ── PANEL ── */
+    .panel {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-elevated);
+    }
+
+    .panel-head-left {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .panel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--blue);
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        animation: blink 2s infinite;
+    }
+
+    .panel-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .panel-count {
+        font-size: 0.68rem;
+        color: var(--blue);
+        background: var(--blue-light);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid #bfdbfe;
+        font-family: var(--font-mono);
+        font-weight: 700;
+    }
+
+    .panel-link {
+        font-size: 0.75rem;
+        color: var(--blue);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        transition: var(--transition);
+    }
+
+        .panel-link:hover {
+            color: #1d4ed8;
+        }
+
+    /* ── ACCOUNT LIST ── */
+    .acc-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        transition: var(--transition);
+        border-bottom: 1px solid rgba(226,232,245,0.7);
+    }
+
+        .acc-item:last-child {
+            border-bottom: none;
+        }
+
+        .acc-item:hover {
+            background: var(--bg-hover);
+        }
+
+    .acc-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: white;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .av-0 {
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+    }
+
+    .av-1 {
+        background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+
+    .av-2 {
+        background: linear-gradient(135deg, #059669, #10b981);
+    }
+
+    .av-3 {
+        background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    .av-4 {
+        background: linear-gradient(135deg, #0891b2, #6366f1);
+    }
+
+    .acc-info {
+        flex: 1;
+        padding: 0 0.9rem;
+        min-width: 0;
+    }
+
+    .acc-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .acc-num {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    .acc-right {
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    .acc-balance {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--green);
+    }
+
+    .acc-status {
+        display: inline-block;
+        font-size: 0.6rem;
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 3px;
+    }
+
+    .s-active {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1px solid #a7f3d0;
+    }
+
+    .s-inactive {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1px solid #fecaca;
+    }
+
+    .s-pending {
+        background: var(--amber-light);
+        color: var(--amber);
+        border: 1px solid #fde68a;
+    }
+
+    .s-blocked {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1px solid #fecaca;
+    }
+
+    .s-suspended {
+        background: var(--amber-light);
+        color: var(--amber);
+        border: 1px solid #fde68a;
+    }
+
+    /* ── TX TABLE ── */
+    .tx-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .tx-table thead th {
+            padding: 0.9rem 1.4rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-align: left;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .tx-table tbody td {
+            padding: 1rem 1.4rem;
+            font-size: 0.83rem;
+            border-bottom: 1px solid rgba(226,232,245,0.6);
+            vertical-align: middle;
+            color: var(--text-secondary);
+        }
+
+        .tx-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tx-table tbody tr:hover td {
+            background: var(--bg-hover);
+        }
+
+    .tx-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+
+    .tx-dep {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1px solid #a7f3d0;
+    }
+
+    .tx-wit {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1px solid #fecaca;
+    }
+
+    .tx-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+    }
+
+    .tx-dep .tx-dot {
+        background: var(--green);
+    }
+
+    .tx-wit .tx-dot {
+        background: var(--red);
+    }
+
+    .tx-acc-num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+    }
+
+    .tx-amt {
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        font-weight: 700;
+    }
+
+        .tx-amt.dep {
+            color: var(--green);
+        }
+
+        .tx-amt.wit {
+            color: var(--red);
+        }
+
+    .tx-date {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .tx-id {
+        font-family: var(--font-mono);
+        font-size: 0.67rem;
+        color: var(--text-muted);
+        background: var(--bg-elevated);
+        padding: 0.18rem 0.5rem;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+    }
+
+    /* ── EMPTY ── */
+    .empty-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3.5rem 2rem;
+        color: var(--text-muted);
+        gap: 0.5rem;
+    }
+
+        .empty-box .ei {
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+
+        .empty-box p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+    /* ── RESPONSIVE ── */
+    @@media (max-width: 1200px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .adm-body {
+            padding: 1rem;
+        }
+
+        .adm-nav {
+            padding: 0 1rem;
+        }
+
+        .stats-row {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+        }
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+    }
+</style>
+
+<div class="adm-root">
+
+    <!-- NAVBAR -->
+    <nav class="adm-nav">
+        <div class="nav-brand">
+            <div class="nav-logo">🏦</div>
+            <div>
+                <div class="nav-title">Bank<span>MS</span></div>
+                <div class="nav-subtitle">Management System</div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-time" id="liveTime">--:--:--</div>
+            <div class="nav-badge">Admin Panel</div>
+        </div>
+    </nav>
+
+    <div class="adm-body">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <div>
+                <h2>Overview Dashboard</h2>
+                <p>Welcome back — here's what's happening today.</p>
+            </div>
+            <div class="header-actions">
+                <a asp-controller="Account" asp-action="Create" class="btn-ghost">＋ New Account</a>
+                <a asp-controller="Account" asp-action="Index" class="btn-primary">View All Accounts →</a>
+            </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-row">
+
+            <div class="stat-card c-blue">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap">🏦</div>
+                    <span class="stat-trend">Total</span>
+                </div>
+                <div class="stat-value">@Model.TotalAccounts</div>
+                <div class="stat-label">Bank Accounts</div>
+            </div>
+
+            <div class="stat-card c-purple">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap">📊</div>
+                    <span class="stat-trend">All Time</span>
+                </div>
+                <div class="stat-value">@Model.TotalTransactions</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+
+            <div class="stat-card c-green">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap">💵</div>
+                    <span class="stat-trend">Live</span>
+                </div>
+                <div class="stat-value" style="font-size:1.55rem;">৳@Model.TotalAmount.ToString("N0")</div>
+                <div class="stat-label">Total Balance</div>
+            </div>
+
+            <div class="stat-card c-amber">
+                <div class="stat-top">
+                    <div class="stat-icon-wrap">⚖️</div>
+                    <span class="stat-trend">Flow</span>
+                </div>
+                <div class="stat-value" style="font-size:1.15rem; color:var(--text-muted);">Cashflow</div>
+                <div class="stat-label">Transaction Overview</div>
+                <div class="stat-divider"></div>
+                <div class="stat-sub-row">
+                    <div class="sub-item">
+                        <span class="sub-label">Deposits</span>
+                        <span class="sub-value green">৳@Model.TotalDeposits.ToString("N0")</span>
+                    </div>
+                    <div class="sub-item">
+                        <span class="sub-label">Withdrawals</span>
+                        <span class="sub-value red">৳@Model.TotalWithdrawals.ToString("N0")</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECTION LABEL -->
+        <div class="section-sep"><span>Recent Activity</span></div>
+
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+
+            <!-- LEFT: Recent 5 Accounts -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-head-left">
+                        <span class="panel-dot"></span>
+                        <span class="panel-title">Recent Accounts</span>
+                        <span class="panel-count">5</span>
+                    </div>
+                    <a asp-controller="Account" asp-action="Index" class="panel-link">View all →</a>
+                </div>
+
+                @if (Model.RecentAccounts.Any())
+                {
+                    int ai = 0;
+                    @foreach (var acc in Model.RecentAccounts)
+                    {
+                        var sc = acc.Status switch
+                        {
+                            AccountStatus.Active => "s-active",
+                            AccountStatus.Inactive => "s-inactive",
+                            AccountStatus.Pending => "s-pending",
+                            AccountStatus.blocked => "s-blocked",
+                            AccountStatus.Suspended => "s-suspended",
+                            _ => "s-inactive"
+                        };
+                        <div class="acc-item">
+                            <div class="acc-avatar av-@(ai % 5)">
+                                @acc.AccountName?.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="acc-info">
+                                <div class="acc-name">@acc.AccountName</div>
+                                <div class="acc-num">#@acc.AccountNumber</div>
+                            </div>
+                            <div class="acc-right">
+                                <div class="acc-balance">৳@acc.Balance.ToString("N0")</div>
+                                <span class="acc-status @sc">@acc.Status</span>
+                            </div>
+                        </div>
+                        ai++;
+                    }
+                }
+                else
+                {
+                    <div class="empty-box">
+                        <span class="ei">🏦</span>
+                        <p>No accounts yet</p>
+                    </div>
+                }
+            </div>
+
+            <!-- RIGHT: Recent 5 Transactions -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-head-left">
+                        <span class="panel-dot"></span>
+                        <span class="panel-title">Recent Transactions</span>
+                        <span class="panel-count">5</span>
+                    </div>
+                    <a asp-controller="Transaction" asp-action="Index" class="panel-link">View all →</a>
+                </div>
+
+                @if (Model.RecentTransactions.Any())
+                {
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Account</th>
+                                <th>Amount</th>
+                                <th>Date & Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tx in Model.RecentTransactions)
+                            {
+                                bool isDep = tx.TransactionType == TransactionType.deposite;
+                                <tr>
+                                    <td><span class="tx-id">#@tx.Id</span></td>
+                                    <td>
+                                        @if (isDep)
+                                        {
+                                            <span class="tx-badge tx-dep">
+                                                <span class="tx-dot"></span> Deposit
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="tx-badge tx-wit">
+                                                <span class="tx-dot"></span> Withdraw
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="tx-acc-num">@tx.Account?.AccountNumber</td>
+                                    <td class="tx-amt @(isDep ? "dep" : "wit")">
+                                        @(isDep ? "+" : "−")৳@tx.Amount.ToString("N0")
+                                    </td>
+                                    <td class="tx-date">
+                                        @tx.TransactionDate.ToString("dd MMM yyyy")<br />
+                                        <span style="font-family:var(--font-mono);font-size:0.65rem;">
+                                            @tx.TransactionDate.ToString("HH:mm:ss")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="empty-box">
+                        <span class="ei">📊</span>
+                        <p>No transactions yet</p>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateTime() {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-GB', { hour12: false });
+        const d = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        document.getElementById('liveTime').textContent = d + '  ' + t;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+</script>

@@ -1,0 +1,16 @@
+﻿@model TransactionType
+
+@{
+    string badgeClass = Model switch
+    {
+        TransactionType.deposite => "bg-success",
+
+        TransactionType.withdraw => "bg-danger",
+
+        _ => "bg-light text-dark"
+    };
+}
+
+<span class="badge rounded-pill @badgeClass px-3 py-2">
+    @Model.ToString()
+</span>

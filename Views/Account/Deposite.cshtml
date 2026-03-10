@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewData["Title"] = "Deposite";
+}
+
+
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center">
+                    <h4 class="mb-0">💰 Deposit Money</h4>
+                   
+                </div>
+                
+                <div class="card-body">
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                    <form asp-action="Deposite" asp-controller="Account" method="post">
+
+                      
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="mb-3">
+                                <label for="accountNumber" class="form-label">Select Account</label>
+                              <select class="form-control" asp-items="@ViewBag.Accounts" name="accountNumber">
+                                  <option value="">Select Account</option>
+                              </select>
+                            </div>
+                        }
+                        <!-- Deposit Amount -->
+                        <div class="mb-3">
+                            <label class="form-label">Deposit Amount</label>
+                            <input type="number" name="amount" class="form-control" placeholder="Enter amount" min="1" required />
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                                Deposit Now
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="card-footer text-center text-muted">
+                    Secure Banking System
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

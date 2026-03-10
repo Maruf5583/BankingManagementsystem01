@@ -1,0 +1,464 @@
+﻿@using BankingManagementsystem01.constants
+@model BankingManagementsystem01.Models.CustomerDashboardViewModel
+@{
+    ViewData["Title"] = "My Dashboard";
+    Layout = "_Layout";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg: #f0f4ff;
+        --surface: #ffffff;
+        --surface2: #f8faff;
+        --border: #e2e8f5;
+        --accent: #4f46e5;
+        --accent-light: #eef2ff;
+        --green: #059669;
+        --green-light: #d1fae5;
+        --red: #dc2626;
+        --red-light: #fee2e2;
+        --text: #1e293b;
+        --muted: #94a3b8;
+        --shadow: 0 4px 20px rgba(79,70,229,0.08);
+        --shadow-hover: 0 8px 30px rgba(79,70,229,0.15);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--bg);
+        background-image: radial-gradient(ellipse at 80% 0%, rgba(79,70,229,0.06) 0%, transparent 60%);
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
+        min-height: 100vh;
+    }
+
+    .dashboard-wrapper {
+        padding: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .dash-header {
+        margin-bottom: 2rem;
+    }
+
+        .dash-header p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .dash-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+            .dash-header h1 span {
+                color: var(--accent);
+            }
+
+    .account-hero {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #4338ca 100%);
+        border-radius: 24px;
+        padding: 2rem 2.5rem;
+        margin-bottom: 1.5rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(79,70,229,0.35);
+    }
+
+        .account-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+
+    .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+    }
+
+    .hero-bank {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        opacity: 0.7;
+    }
+
+    .hero-status {
+        background: rgba(255,255,255,0.2);
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+    }
+
+    .hero-name {
+        font-size: 1.1rem;
+        font-weight: 500;
+        opacity: 0.85;
+        margin-bottom: 0.3rem;
+    }
+
+    .hero-number {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1rem;
+        opacity: 0.6;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-balance-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        opacity: 0.6;
+    }
+
+    .hero-balance {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 2.8rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+        .hero-balance span {
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+
+    .quick-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .action-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.85rem;
+        border-radius: 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: none;
+        cursor: pointer;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-deposit {
+        background: var(--green);
+        color: white;
+        box-shadow: 0 4px 15px rgba(5,150,105,0.3);
+    }
+
+        .btn-deposit:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+
+    .btn-withdraw {
+        background: var(--red);
+        color: white;
+        box-shadow: 0 4px 15px rgba(220,38,38,0.25);
+    }
+
+        .btn-withdraw:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+    .btn-history {
+        background: var(--surface);
+        color: var(--accent);
+        border: 2px solid var(--accent);
+        box-shadow: var(--shadow);
+    }
+
+        .btn-history:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: var(--shadow);
+        transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+    .stat-icon {
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.4rem;
+    }
+
+    .stat-value {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+        .stat-value.green {
+            color: var(--green);
+        }
+
+        .stat-value.red {
+            color: var(--red);
+        }
+
+        .stat-value.accent {
+            color: var(--accent);
+        }
+
+    .panel {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+        padding: 1.25rem 1.75rem;
+        border-bottom: 1.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .panel-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .panel-header a {
+            font-size: 0.78rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+    .tx-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.75rem;
+        border-bottom: 1px solid rgba(226,232,245,0.7);
+        transition: background 0.15s;
+    }
+
+        .tx-item:last-child {
+            border-bottom: none;
+        }
+
+        .tx-item:hover {
+            background: var(--surface2);
+        }
+
+    .tx-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+        .tx-icon.dep {
+            background: var(--green-light);
+        }
+
+        .tx-icon.wit {
+            background: var(--red-light);
+        }
+
+    .tx-info {
+        flex: 1;
+        padding: 0 1rem;
+    }
+
+    .tx-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    .tx-date {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 2px;
+    }
+
+    .tx-amount {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+        .tx-amount.dep {
+            color: var(--green);
+        }
+
+            .tx-amount.dep::before {
+                content: '+ ৳';
+            }
+
+        .tx-amount.wit {
+            color: var(--red);
+        }
+
+            .tx-amount.wit::before {
+                content: '- ৳';
+            }
+
+    .empty-state {
+        padding: 3rem;
+        text-align: center;
+        color: var(--muted);
+    }
+
+        .empty-state p {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+    @@media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .quick-actions {
+            flex-wrap: wrap;
+        }
+
+        .hero-balance {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="dashboard-wrapper">
+
+    <div class="dash-header">
+        <p>Welcome back 👋</p>
+        <h1>My <span>Account</span></h1>
+    </div>
+
+    @if (Model.Account != null)
+    {
+        <div class="account-hero">
+            <div class="hero-top">
+                <div class="hero-bank">🏦 BankMS</div>
+                <span class="hero-status">
+                    @(Model.Account.Status == AccountStatus.Active ? "✓ Active" : "✗ Inactive")
+                </span>
+            </div>
+            <div class="hero-name">@Model.Account.AccountName</div>
+            <div class="hero-number">Acc# @Model.Account.AccountNumber</div>
+            <div class="hero-balance-label">Available Balance</div>
+            <div class="hero-balance"><span>৳</span> @Model.Account.Balance.ToString("N2")</div>
+        </div>
+
+        <div class="quick-actions">
+            <a asp-controller="Account" asp-action="Deposite" class="action-btn btn-deposit">↑ Deposit</a>
+            <a asp-controller="Account" asp-action="withdraw" class="action-btn btn-withdraw">↓ Withdraw</a>
+            <a asp-controller="Transaction" asp-action="Index" class="action-btn btn-history">📋 History</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-label">Total Transactions</div>
+                <div class="stat-value accent">@Model.TotalTransactions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">↑</div>
+                <div class="stat-label">Total Deposits</div>
+                <div class="stat-value green">৳@Model.TotalDeposits.ToString("N0")</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">↓</div>
+                <div class="stat-label">Total Withdrawals</div>
+                <div class="stat-value red">৳@Model.TotalWithdrawals.ToString("N0")</div>
+            </div>
+        </div>
+    }
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Recent 5 Transactions</h3>
+            <a asp-controller="Transaction" asp-action="Index">View All →</a>
+        </div>
+
+        @if (Model.RecentTransactions.Any())
+        {
+            @foreach (var tx in Model.RecentTransactions)
+            {
+                bool isDep = tx.TransactionType == TransactionType.deposite;
+                <div class="tx-item">
+                    <div class="tx-icon @(isDep ? "dep" : "wit")">
+                        @(isDep ? "↑" : "↓")
+                    </div>
+                    <div class="tx-info">
+                        <div class="tx-name">@(isDep ? "Deposit" : "Withdrawal")</div>
+                        <div class="tx-date">@tx.TransactionDate.ToString("dd MMM yyyy, hh:mm tt")</div>
+                    </div>
+                    <div class="tx-amount @(isDep ? "dep" : "wit")">@tx.Amount.ToString("N0")</div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                💸
+                <p>No transactions yet. Make your first deposit!</p>
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,102 @@
+﻿@model BankingManagementsystem01.Models.Account
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<div class="container my-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-bank2 me-2"></i> Account Details
+        </h2>
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning btn-sm">
+                <i class="bi bi-pencil-square"></i> Edit
+            </a>
+            <a asp-action="Index" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Account Info Card -->
+    <div class="card shadow border-0 rounded-4 mb-4">
+        <div class="card-body p-4">
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Account Name</div>
+                <div class="col-md-8">@Model.AccountName</div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Account Number</div>
+                <div class="col-md-8 text-primary fw-semibold">@Model.AccountNumber</div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">Balance</div>
+                <div class="col-md-8">
+                    <span class="badge bg-success fs-6">
+                        ৳ @Model.Balance.ToString("N2")
+                    </span>
+                </div>
+            </div>
+
+            @* <div class="row mb-3">
+                <div class="col-md-4 fw-bold">User Id</div>
+                <div class="col-md-8">@Model.UserId</div>
+            </div> *@
+
+            <div class="row">
+                <div class="col-md-4 fw-bold">Status</div>
+                <div class="col-md-8">
+                    @await Html.PartialAsync("_AccountStatus", Model.Status)
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Transactions Section -->
+   
+    <div class="mt-4">
+        <h5>All Transactions</h5>
+
+        @if (Model.Transactions != null && Model.Transactions.Any())
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var transaction in Model.Transactions)
+                    {
+                        <tr>
+                            <td>@transaction.Id</td>
+                            <td>৳ @transaction.Amount</td>
+                            <td>@transaction.TransactionDate</td>
+                            <td>@await Html.PartialAsync("Partial/_TransactionType",transaction.TransactionType)</td>
+                            <td><a asp-action="Details" asp-controller="Transaction" asp-route-id="@transaction.Id"> Details</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No transactions found.</p>
+        }
+    </div>
+
+       
+       
+    </div>
+

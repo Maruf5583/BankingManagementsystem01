@@ -1,0 +1,67 @@
+﻿@using BankingManagementsystem01.Data
+@using Microsoft.EntityFrameworkCore
+@model IEnumerable<BankingManagementsystem01.Models.Transaction>
+@inject AppDbContext _context 
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AccountId)
+              
+            </th>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TransactionDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TransactionType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @item.Account.AccountName | @item.Account.AccountNumber
+                
+                
+                @* @{
+                        string accountName = await _context.Accounts.Where(x => x.Id == item.AccountId).Select(x => x.AccountName).FirstOrDefaultAsync();
+                         
+
+                    }
+                    @accountName *@
+            </td>
+           
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TransactionDate)
+            </td>
+                <td>
+                    @await Html.PartialAsync("Partial/_TransactionType", item.TransactionType)
+                </td>
+            <td>
+            
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> 
+                
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
